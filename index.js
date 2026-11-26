@@ -168,7 +168,7 @@ You are called AI.`
         if (!aiText.trim()) return;
 
         const aiMessage = {
-            sender: "AI",
+            sender: "harsheet response : ",
             text: aiText
         };
 
