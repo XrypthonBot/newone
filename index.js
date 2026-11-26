@@ -40,60 +40,43 @@ app.get("/", (req, res) => {
 <script src="/socket.io/socket.io.js"></script>
 
 <script>
-    const socket = io();
+    const a = io();
+const b = document.getElementById("messages");
+const c = document.getElementById("form");
+const d = document.getElementById("text");
+let e = sessionStorage.getItem("chatName");
 
-    const messagesDiv = document.getElementById("messages");
-    const form = document.getElementById("form");
-    const textInput = document.getElementById("text");
-
-    // Automatically assign a name to this browser tab
-    let savedName = sessionStorage.getItem("chatName");
-
-    if (!savedName) {
-        savedName = "User " + (Math.random() < 0.5 ? "A" : "B");
-        sessionStorage.setItem("chatName", savedName);
-    }
-
-    function displayMessage(data) {
-        const div = document.createElement("div");
-
-        const sender = document.createElement("b");
-        sender.textContent = data.sender + ": ";
-
-        const message = document.createElement("span");
-        message.textContent = data.text;
-
-        div.appendChild(sender);
-        div.appendChild(message);
-
-        messagesDiv.appendChild(div);
-        messagesDiv.scrollTop = messagesDiv.scrollHeight;
-    }
-
-    socket.on("history", (history) => {
-        messagesDiv.innerHTML = "";
-
-        history.forEach(displayMessage);
+if (!e) {
+    e = Math.random() < 0.5 ? "Harrshet" : "ME";
+    sessionStorage.setItem("chatName", e);
+}
+function show(x) {
+    let a = document.createElement("div");
+    let b = document.createElement("b");
+    let c = document.createElement("span");
+    b.textContent = x.sender + ": ";
+    c.textContent = x.text;
+    a.appendChild(b);
+    a.appendChild(c);
+    document.getElementById("messages").appendChild(a);
+}
+a.on("history", function(x) {
+    b.innerHTML = "";
+    x.forEach(show);
+});
+a.on("message", function(x) {
+    show(x);
+});
+c.addEventListener("submit", function(x) {
+    x.preventDefault();
+    let y = d.value.trim();
+    if (y == "") return;
+    a.emit("message", {
+        sender: e,
+        text: y
     });
-
-    socket.on("message", (data) => {
-        displayMessage(data);
-    });
-
-    form.addEventListener("submit", (event) => {
-        event.preventDefault();
-
-        const text = textInput.value.trim();
-
-        if (!text) return;
-
-        socket.emit("message", {
-            sender: savedName,
-            text: text
-        });
-
-        textInput.value = "";
-    });
+    d.value = "";
+});
 </script>
 
 </body>
