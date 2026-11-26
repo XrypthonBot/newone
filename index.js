@@ -1,3 +1,4 @@
+
 import "dotenv/config";
 import express from "express";
 import http from "http";
@@ -139,19 +140,24 @@ io.on("connection", (socket) => {
 // AI response
 async function respondToAI() {
     try {
+
         const context = messages.slice(-20).map((m) => ({
-            role: m.sender === ":" ? "assistant" : "vishnu",
+            role: m.sender === "harsheet response : "
+                ? "assistant"
+                : "user",
             content: m.sender + ": " + m.text
         }));
 
         const response = await client.chat.completions.create({
+
             model: "openai/gpt-oss-20b",
+
             messages: [
                 {
                     role: "system",
                     content: `You are an AI participating in a public group chat.
 
-There are users named User A and User B.
+There are users named Harrshet and ME.
 You can talk naturally with both users.
 Remember the recent conversation.
 Be friendly, helpful and conversational.
@@ -181,11 +187,13 @@ You are called AI.`
         io.emit("message", aiMessage);
 
     } catch (error) {
-        console.error("error:", error.message);
+
+        console.error("Groq API error:", error.message);
+
     }
 }
 
+// Start server
 server.listen(PORT, "0.0.0.0", () => {
     console.log("Server running at port " + PORT);
 });
-
