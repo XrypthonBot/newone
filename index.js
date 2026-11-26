@@ -140,7 +140,7 @@ io.on("connection", (socket) => {
 async function respondToAI() {
     try {
         const context = messages.slice(-20).map((m) => ({
-            role: m.sender === "AI" ? "assistant" : "user",
+            role: m.sender === ":" ? "assistant" : "vishnu",
             content: m.sender + ": " + m.text
         }));
 
