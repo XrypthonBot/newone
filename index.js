@@ -114,7 +114,7 @@ io.on("connection", (socket) => {
         if (!text) return;
 
         const sender =
-            data.sender === "User A" || data.sender === "User B"
+            data.sender === "Harrshet" || data.sender === "ME"
                 ? data.sender
                 : "hyy";
 
