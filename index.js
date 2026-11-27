@@ -177,6 +177,6 @@ You are called AI.`
 }
 
 // Start server
-server.listen(PORT, "0.0.0.0", () => {
+server.listen(PORT, "0.0.0", () => {
     console.log("Server running at port " + PORT);
 });
